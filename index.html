@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПЁЛЬ — Корейская кухня и BBQ в Новороссийске</title>
+<meta name="description" content="ПЁЛЬ — ресторан корейской кухни и BBQ в Новороссийске. Вы готовите сами прямо за столом. Корейская кухня, собственное производство ПЁЛЬ ЦЕХ, доставка.">
+<link rel="icon" href="img/star-mark.png">
+<script>document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600;700&family=Montserrat:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ПЁЛЬ — дизайн-концепт главной страницы
+   Уголь · тёплое молоко · дерево · золото звезды · огонь BBQ
+   ============================================================ */
+:root{
+  --ink:        #0B0A09;
+  --ink-2:      #131010;
+  --ink-3:      #1B1614;
+
+  --milk:       #F4EDE3;
+  --milk-70:    rgba(244,237,227,.70);
+  --milk-45:    rgba(244,237,227,.45);
+  --milk-22:    rgba(244,237,227,.22);
+  --milk-10:    rgba(244,237,227,.10);
+
+  --wood:       #7A5A3C;
+  --gold:       #D9A566;   /* цвет фирменной звезды */
+  --gold-lt:    #EFC694;
+
+  --ember:      #D9501C;
+  --ember-lt:   #F27A38;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-ui:      'Manrope', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-kr:      'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-logo:    'Montserrat', 'Manrope', sans-serif;  /* дескриптор логотипа */
+
+  --pad-x: clamp(1.25rem, 5vw, 6rem);
+  --sec-y: clamp(5.5rem, 12vw, 11rem);
+  --maxw: 1560px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;background:var(--ink);color:var(--milk);
+  font-family:var(--font-ui);font-size:16px;line-height:1.65;font-weight:300;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ember);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* ---------- типографика ---------- */
+.h-lg,.h-md{
+  font-family:var(--font-display);font-weight:400;line-height:.95;
+  letter-spacing:-.015em;margin:0;text-wrap:balance;
+}
+.h-lg{font-size:clamp(2.6rem,6.2vw,6rem)}
+.h-md{font-size:clamp(2rem,3.6vw,3.4rem)}
+.eyebrow{
+  font-size:.6875rem;letter-spacing:.34em;text-transform:uppercase;
+  font-weight:500;color:var(--milk-45);margin:0;
+}
+.lede{
+  font-size:clamp(1.0625rem,1.35vw,1.3125rem);line-height:1.75;
+  color:var(--milk-70);max-width:46ch;font-weight:300;
+}
+.kr{font-family:var(--font-kr);font-weight:300}
+
+/* ---------- звезда ---------- */
+.star{width:1em;height:1em;flex:none;overflow:visible;transition:transform .6s var(--ease)}
+.star--v{fill:var(--gold)}          /* векторный вариант — на светлом */
+.star--v.star--ink{fill:var(--ink)}
+
+/* ---------- кнопки ---------- */
+.btn{
+  --btn-fg:var(--milk);
+  display:inline-flex;align-items:center;gap:.75rem;min-height:52px;
+  padding:1rem 2.125rem;font-size:.75rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--btn-fg);
+  border:1px solid var(--milk-22);position:relative;overflow:hidden;
+  isolation:isolate;cursor:pointer;
+  transition:color .45s var(--ease),border-color .45s var(--ease);
+}
+.btn::before{
+  content:'';position:absolute;inset:0;z-index:-1;background:var(--milk);
+  transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);
+}
+.btn:hover{color:var(--ink);border-color:var(--milk)}
+.btn:hover::before{transform:scaleY(1)}
+.btn--solid{background:var(--milk);color:var(--ink);border-color:var(--milk)}
+.btn--solid::before{background:var(--ember)}
+.btn--solid:hover{color:#fff;border-color:var(--ember)}
+.btn--ember{border-color:var(--ember)}
+.btn--ember::before{background:var(--ember)}
+.btn--ember:hover{color:#fff;border-color:var(--ember)}
+.btn--dark{--btn-fg:var(--ink);border-color:rgba(11,10,9,.28)}
+.btn--dark::before{background:var(--ink)}
+.btn--dark:hover{color:var(--milk);border-color:var(--ink)}
+
+/* ============================================================
+   ФОТО-БЛОКИ
+   ============================================================ */
+.media{position:relative;overflow:hidden;background:var(--ink-3);isolation:isolate}
+.media img{width:100%;height:100%;object-fit:cover}
+
+/* placeholder — там, где фото ещё нет */
+.ph{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 70% 15%, rgba(217,80,28,.15) 0%, transparent 55%),
+    radial-gradient(90% 80% at 20% 85%, rgba(122,90,60,.20) 0%, transparent 60%),
+    linear-gradient(155deg,#241D19 0%,#14100E 60%,#0C0A09 100%);
+}
+.ph::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+.ph-note{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.85rem;padding:1.5rem;text-align:center;
+}
+.ph-note svg{width:22px;height:22px;stroke:var(--milk-22);fill:none;stroke-width:1.1}
+.ph-note b{font-size:.625rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--milk-45)}
+.ph-note span{font-size:.8125rem;line-height:1.5;color:var(--milk-22);max-width:30ch;font-weight:300}
+.ph--soft{background:linear-gradient(150deg,#EBE2D5 0%,#DED2C0 55%,#CFC0AB 100%)}
+.ph--soft::after{opacity:.28}
+.ph--soft .ph-note b{color:rgba(11,10,9,.45)}
+.ph--soft .ph-note span{color:rgba(11,10,9,.30)}
+.ph--soft .ph-note svg{stroke:rgba(11,10,9,.25)}
+
+/* ============================================================
+   НАВИГАЦИЯ
+   ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  /* боковые колонки равны, поэтому меню стоит ровно по центру страницы
+     независимо от ширины логотипа и правого блока */
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:2rem;
+  padding:1.35rem var(--pad-x);border-bottom:1px solid transparent;
+  transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s var(--ease);
+}
+.nav.is-stuck{
+  background:rgba(11,10,9,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom-color:var(--milk-10);padding-top:.9rem;padding-bottom:.9rem;
+}
+/* колонки закреплены явно: иначе на мобильном, где меню скрыто,
+   правый блок автоматически занимает освободившуюся среднюю колонку */
+.nav-brand{grid-column:1;display:flex;align-items:center;gap:.7rem;font-size:1.5rem;line-height:1;justify-self:start}
+.nav-brand .star{width:.82em;height:.82em;margin-right:-.05em}
+/* знак набран в две строки и почти квадратный — в шапке ему нужна высота */
+.nav-logo{
+  height:2.6rem;width:auto;display:block;
+  transition:opacity .35s var(--ease),height .5s var(--ease);
+}
+.nav.is-stuck .nav-logo{height:2.1rem}
+.nav-brand:hover .nav-logo{opacity:.75}
+.nav-links{
+  grid-column:2;
+  display:flex;align-items:center;justify-self:center;
+  gap:clamp(1.25rem,2.4vw,2.5rem);
+  font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+}
+.nav-links a{position:relative;padding:.4rem 0;color:var(--milk-70);transition:color .35s var(--ease)}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);
+}
+.nav-links a:hover{color:var(--milk)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{grid-column:3;display:flex;align-items:center;gap:1rem;justify-self:end}
+.nav-phone{font-size:.75rem;letter-spacing:.08em;color:var(--milk-70);transition:color .35s var(--ease);white-space:nowrap}
+.nav-phone:hover{color:var(--gold-lt)}
+.nav .btn{min-height:44px;padding:.7rem 1.4rem;font-size:.6875rem}
+
+.burger{display:none;width:48px;height:48px;align-items:center;justify-content:center;margin-right:-12px}
+.burger i{display:block;width:24px;height:1px;background:var(--milk);position:relative;transition:background .3s var(--ease)}
+.burger i::before,.burger i::after{content:'';position:absolute;left:0;width:24px;height:1px;background:var(--milk);transition:transform .4s var(--ease)}
+.burger i::before{top:-7px}
+.burger i::after{top:7px}
+.is-open .burger i{background:transparent}
+.is-open .burger i::before{transform:translateY(7px) rotate(45deg)}
+.is-open .burger i::after{transform:translateY(-7px) rotate(-45deg)}
+
+.mmenu{
+  position:fixed;inset:0;z-index:99;background:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;gap:.25rem;
+  padding:6rem var(--pad-x) 3rem;opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .45s var(--ease),transform .45s var(--ease),visibility .45s;
+}
+.is-open .mmenu{opacity:1;visibility:visible;transform:none}
+.mmenu a{font-family:var(--font-display);font-size:clamp(2rem,9vw,3rem);line-height:1.35;display:flex;align-items:center;gap:.75rem}
+.mmenu a .star{width:.5em;height:.5em;opacity:0;transition:opacity .3s var(--ease)}
+.mmenu a:hover .star{opacity:1}
+.mmenu-foot{margin-top:auto;padding-top:2.5rem;border-top:1px solid var(--milk-10);display:flex;flex-direction:column;gap:.5rem;font-size:.8125rem;color:var(--milk-45)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+/* слои крупнее кадра: запас 16% сверху и снизу — в него уходит сдвиг */
+.hero-bg .plx{
+  position:absolute;left:0;top:-16%;
+  width:100%;height:132%;
+  object-fit:cover;object-position:center 42%;
+  will-change:transform;
+}
+.hero-bg::before{
+  content:'';position:absolute;inset:0;z-index:3;
+  background:
+    linear-gradient(to top,rgba(11,10,9,.95) 0%,rgba(11,10,9,.30) 48%,rgba(11,10,9,.55) 100%),
+    linear-gradient(105deg,rgba(11,10,9,.78) 0%,transparent 60%);
+}
+.hero-inner{
+  position:relative;z-index:4;align-self:end;width:100%;
+  max-width:var(--maxw);margin-inline:auto;
+  /* верхний отступ держит контент ниже шапки при любой высоте экрана */
+  padding:clamp(6.5rem,13vh,9.5rem) var(--pad-x) clamp(2.5rem,5vw,4rem);
+}
+.hero-mark{display:flex;align-items:baseline;gap:clamp(1rem,2.5vw,2rem);flex-wrap:wrap}
+/* фирменный знак вместо набранного текста.
+   Ограничиваем по ВЫСОТЕ экрана: знак почти квадратный, и привязка
+   к ширине на широком мониторе задирала его под шапку. */
+.hero-title{margin:0;line-height:0}
+.hero-title img{
+  height:clamp(7rem,34svh,24rem);
+  width:auto;
+  max-width:min(88vw,34rem);
+  display:block;
+}
+.hero-kr{
+  display:flex;align-items:center;gap:.7rem;font-size:clamp(.75rem,1.1vw,.875rem);
+  letter-spacing:.3em;text-transform:uppercase;color:var(--milk-45);
+  padding-bottom:clamp(.5rem,1.5vw,1.4rem);white-space:nowrap;
+}
+.hero-kr .kr{font-size:1.5em;letter-spacing:0;color:var(--milk-70)}
+.hero-kr .star{width:1.1em;height:1.1em}
+/* две строки с иерархией: сама кухня крупно, город — тише и мельче.
+   Раньше ширина в 16ch ломала фразу на три строки и сбивала её в столбик. */
+.hero-sub{
+  margin:clamp(1.5rem,3vw,2.5rem) 0 0;
+  font-family:var(--font-display);
+  font-size:clamp(1.5rem,2.9vw,2.625rem);
+  line-height:1.15;
+  /* 300 у Cormorant даёт тонкий штрих: на тёмном фоне он «серел»
+     из-за сглаживания и не совпадал по светлоте с плотным логотипом */
+  font-weight:400;
+  color:var(--milk);
+  max-width:none;
+  text-wrap:balance;
+}
+.hero-sub span{
+  display:block;
+  margin-top:.35em;
+  font-size:.62em;
+  /* ровно тот же молочный, что у логотипа: иерархию держит только
+     размер, цвет из уравнения убран */
+  color:var(--milk);
+  letter-spacing:.02em;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.875rem;margin-top:clamp(1.75rem,3.5vw,2.75rem)}
+.hero-strip{
+  position:relative;z-index:4;border-top:1px solid var(--milk-10);
+  padding:1.125rem var(--pad-x);display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  font-size:.6875rem;letter-spacing:.26em;text-transform:uppercase;color:var(--milk-45);
+  background:rgba(11,10,9,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.hero-strip ul{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.hero-strip li{display:flex;align-items:center;gap:1rem}
+.hero-strip .star{width:.95em;height:.95em}
+.scroll-hint{display:flex;align-items:center;gap:.65rem;white-space:nowrap}
+.scroll-hint i{display:block;width:1px;height:26px;background:linear-gradient(to bottom,var(--milk-22),transparent);position:relative;overflow:hidden}
+.scroll-hint i::after{content:'';position:absolute;inset:0;background:var(--gold);animation:drip 2.4s var(--ease) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* ============================================================
+   ОБЩЕЕ
+   ============================================================ */
+.sec{padding:var(--sec-y) var(--pad-x);position:relative}
+.wrap{max-width:var(--maxw);margin-inline:auto;width:100%}
+.sec-head{display:flex;align-items:center;gap:1rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.sec-head .star{width:1.1rem;height:1.1rem}
+.rule{flex:1;height:1px;background:var(--milk-10)}
+
+/* ---------- 2. ИСТОРИЯ ---------- */
+.story-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,4.5rem);align-items:center}
+.story-text{grid-column:1 / span 6}
+/* самый длинный заголовок на странице — своя, более мелкая шкала,
+   иначе он разваливается на четыре строки и секция перерастает экран */
+.story-text .h-lg{
+  font-size:clamp(2.25rem,4.4vw,4rem);
+  margin-bottom:clamp(1.5rem,2.5vw,2.25rem);
+}
+.story-quote{
+  margin:clamp(2rem,3.5vw,3rem) 0 0;padding-left:1.5rem;border-left:1px solid var(--wood);
+  font-family:var(--font-display);font-size:clamp(1.25rem,1.8vw,1.625rem);
+  line-height:1.45;color:var(--milk);font-style:italic;
+}
+.story-media{grid-column:8 / span 5;position:relative}
+.story-media .media{aspect-ratio:4/5}
+.story-media .media:nth-of-type(2){
+  position:absolute;right:-6%;bottom:-10%;width:46%;aspect-ratio:3/4;border:8px solid var(--ink);
+}
+.badge-star{
+  position:absolute;left:-2.5rem;top:12%;display:flex;flex-direction:column;align-items:center;gap:.85rem;
+  font-size:.625rem;letter-spacing:.3em;text-transform:uppercase;color:var(--milk-45);writing-mode:vertical-rl;
+}
+.badge-star .star{width:1.6rem;height:1.6rem;writing-mode:horizontal-tb}
+
+/* ---------- 3. BBQ ---------- */
+.bbq{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:0}
+.bbq-bg{position:absolute;inset:0;overflow:hidden}
+/* кадр крупнее секции: запас 14% сверху и снизу уходит в сдвиг */
+.bbq-bg img{
+  position:absolute;left:0;top:-14%;
+  width:100%;height:128%;
+  object-fit:cover;object-position:62% center;
+  will-change:transform;
+}
+.bbq-copy,.bbq-side{will-change:transform}
+.bbq-bg::before{
+  content:'';position:absolute;inset:0;z-index:3;
+  background:
+    radial-gradient(65% 50% at 70% 55%,rgba(217,80,28,.30) 0%,transparent 72%),
+    linear-gradient(to top,rgba(11,10,9,.96) 6%,rgba(11,10,9,.35) 52%,rgba(11,10,9,.72) 100%),
+    linear-gradient(100deg,rgba(11,10,9,.80) 0%,transparent 58%);
+}
+.bbq-inner{
+  position:relative;z-index:4;width:100%;max-width:var(--maxw);margin-inline:auto;
+  padding:var(--sec-y) var(--pad-x) clamp(3.5rem,7vw,6rem);
+  display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;align-items:end;
+}
+.bbq-copy{grid-column:1 / span 6}
+.bbq-copy .eyebrow{color:var(--ember-lt);margin-bottom:1.25rem}
+.bbq-copy .h-lg{margin-bottom:1.75rem}
+.bbq-side{grid-column:9 / span 4;padding-bottom:.5rem}
+.bbq-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.bbq-steps li{
+  display:flex;gap:1.125rem;align-items:flex-start;padding:1.125rem 0;
+  border-top:1px solid var(--milk-10);font-size:.9375rem;color:var(--milk-70);
+}
+.bbq-steps li:last-child{border-bottom:1px solid var(--milk-10)}
+.bbq-steps b{font-family:var(--font-display);font-size:1.125rem;color:var(--gold);line-height:1.2;flex:none;min-width:1.5rem;font-weight:500}
+
+/* ---------- 4. ХОГО ----------
+   Единственная секция во всю высоту, разрезанная пополам:
+   видео уходит в край экрана, текст живёт в своей половине. */
+.hogo{
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  background:var(--ink);
+  position:relative;
+  align-items:center;
+}
+.hogo::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(48% 55% at 62% 50%,rgba(217,80,28,.14) 0%,transparent 72%);
+}
+.hogo-copy{
+  position:relative;z-index:1;
+  display:flex;align-items:center;
+  padding:clamp(3.5rem,7vw,5.5rem) clamp(2rem,4vw,4rem) clamp(3.5rem,7vw,5.5rem) var(--pad-x);
+}
+.hogo-inner{max-width:34rem}
+.hogo-copy .eyebrow{color:var(--ember-lt);margin-bottom:1.25rem}
+.hogo-copy .h-lg{letter-spacing:.04em}
+.hogo-sub{
+  margin:.75rem 0 clamp(1.5rem,3vw,2.25rem);
+  font-family:var(--font-display);
+  font-size:clamp(1.25rem,1.9vw,1.75rem);
+  line-height:1.25;color:var(--milk-70);font-style:italic;
+  max-width:22ch;
+}
+.hogo-rail{
+  list-style:none;margin:clamp(2rem,3.5vw,2.75rem) 0 0;padding:0;
+  display:flex;align-items:center;flex-wrap:wrap;gap:.85rem;
+  font-size:.6875rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--milk-70);
+}
+.hogo-rail .star{width:.6rem;height:.6rem;display:block}
+.hogo-note{
+  margin:clamp(1.5rem,2.5vw,2rem) 0 0;
+  font-size:.9375rem;line-height:1.7;color:var(--milk-45);max-width:40ch;
+}
+/* триптих 9:16 — ширины колонок разные, поэтому разной высоты */
+.hogo-media{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:.86fr 1.18fr .9fr;
+  gap:clamp(.6rem,1.2vw,1.1rem);
+  align-items:start;
+  padding:clamp(2.5rem,5vw,5rem) var(--pad-x) clamp(2.5rem,5vw,5rem) 0;
+}
+.hm{position:relative;overflow:hidden;background:var(--ink-3);aspect-ratio:9/16}
+.hm img,.hm video{width:100%;height:100%;object-fit:cover;display:block}
+.hm-a{margin-top:clamp(2rem,5vw,4.5rem)}
+.hm-c{margin-top:clamp(3.5rem,8vw,7rem)}
+
+/* ---------- 5. КУХНЯ ---------- */
+.kitchen{background:var(--ink-2)}
+.kitchen-top{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.dishes{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,1.8vw,1.75rem)}
+.dish{position:relative;display:block;overflow:hidden;cursor:pointer}
+.dish .media{width:100%;height:100%}
+.dish img{transition:transform 1.2s var(--ease)}
+.dish:hover img{transform:scale(1.05)}
+.dish-cap{
+  position:absolute;left:0;right:0;bottom:0;z-index:5;padding:clamp(1.25rem,2vw,1.75rem);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
+  background:linear-gradient(to top,rgba(11,10,9,.88),rgba(11,10,9,.15) 60%,transparent);
+}
+.dish-cap h3{margin:0;font-family:var(--font-display);font-size:clamp(1.25rem,2vw,1.875rem);font-weight:400;line-height:1.1}
+.dish-cap p{margin:.35rem 0 0;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--milk-45)}
+.dish-cap .star{width:1.4rem;height:1.4rem;opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.dish:hover .dish-cap .star{opacity:1;transform:none}
+
+/* левая колонка: карточка «Мясо» и текст под ней —
+   он занимает пустоту, которая остаётся от более высокой «Сеты» справа */
+.k-left{grid-column:1 / span 6;display:flex;flex-direction:column}
+.k-left .d-meat{grid-column:auto}
+.kitchen-lede{
+  margin:clamp(1.75rem,3.5vw,3rem) 0 0;
+  max-width:44ch;
+  padding-right:clamp(1rem,3vw,3rem);
+}
+/* высоты первой строки выровнены: карточка с текстом слева и вертикаль
+   справа заканчиваются примерно на одной линии и вместе влезают в экран */
+.d-meat{grid-column:auto;aspect-ratio:3/2}
+.d-set{grid-column:8 / span 4;aspect-ratio:4/5}
+.d-rolls{grid-column:span 4;aspect-ratio:3/4}
+.d-pigodi{grid-column:span 4;aspect-ratio:3/4;margin-top:clamp(1.5rem,4vw,3.5rem)}
+.d-bibim{grid-column:span 4;aspect-ratio:3/4}
+.kitchen-foot{margin-top:clamp(2.5rem,4vw,3.5rem);display:flex;justify-content:center}
+
+/* ---------- 5. ПЁЛЬ ЦЕХ ---------- */
+.tseh{background:var(--milk);color:var(--ink)}
+.tseh .eyebrow{color:rgba(11,10,9,.42)}
+.tseh .rule{background:rgba(11,10,9,.14)}
+.tseh .lede{color:rgba(11,10,9,.66)}
+.tseh-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}
+.tseh-copy{grid-column:1 / span 5}
+.tseh-copy .h-lg{margin-bottom:1.25rem}
+.tseh-meta{margin:clamp(2rem,3vw,2.75rem) 0 clamp(1.75rem,2.5vw,2.25rem);display:grid;gap:1px;background:rgba(11,10,9,.14);border-block:1px solid rgba(11,10,9,.14)}
+.tseh-meta div{background:var(--milk);padding:1.125rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.tseh-meta span:first-child{font-size:.6875rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(11,10,9,.45)}
+.tseh-meta span:last-child{font-size:1rem;font-weight:500;text-align:right}
+.tseh-media{
+  grid-column:7 / span 6;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(.75rem,1.5vw,1.25rem);
+  align-items:start;
+}
+.tseh-col{display:flex;flex-direction:column;gap:clamp(.75rem,1.5vw,1.25rem)}
+.tseh-col--off{margin-top:clamp(2rem,5vw,4.5rem)}
+/* в каждой колонке вертикаль сверху и горизонталь снизу —
+   студийные кадры сняты в 3:2, режем их по минимуму */
+.tm-a{aspect-ratio:3/4}
+.tm-b{aspect-ratio:3/4}
+.tm-c{aspect-ratio:3/2}
+.tm-d{aspect-ratio:3/2}
+
+/* видео цеха — на светлом фоне */
+.tvideo{position:relative;overflow:hidden;background:#DED2C0}
+.tvideo video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- 6. ВИДЕО / АТМОСФЕРА ---------- */
+.mood{background:var(--ink);overflow:hidden}
+.mood-top{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,4rem);align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.mood-top .h-lg{grid-column:1 / span 8}
+
+/* ---------- галерея: панорама + разновысокая строка ----------
+   Структура намеренно другая, чем в «Кухне» и «Истории»: там пары
+   «крупное + мелкое» рядом, здесь — сплошная полоса и лента снизу. */
+
+/* выходит за поля секции до краёв экрана */
+.gal-band{
+  margin-inline:calc(var(--pad-x) * -1);
+  aspect-ratio:21/9;
+  overflow:hidden;
+}
+/* Запас под сдвиг намеренно маленький: панорама снята узко,
+   и каждый лишний процент высоты — это лишнее растяжение и потеря чёткости. */
+.gal-band img{
+  position:absolute;left:0;top:-5%;
+  width:100%;height:110%;
+  object-fit:cover;
+  will-change:transform;
+}
+.gal-lede{
+  margin:clamp(2rem,4vw,3.5rem) 0 clamp(2.5rem,5vw,4.5rem);
+  margin-left:auto;              /* текст уходит вправо, под край панорамы */
+  max-width:52ch;
+  text-align:left;
+}
+.gal-strip{
+  display:grid;
+  grid-template-columns:4fr 3.4fr 4.6fr;
+  gap:clamp(1rem,2vw,2rem);
+  align-items:start;
+}
+/* обе вертикали ~0.69 — слоты близко к их родным пропорциям,
+   разницу высот даёт ширина колонок и стартовый сдвиг */
+.gs-1{aspect-ratio:2/3;margin-top:clamp(3rem,8vw,8rem)}
+.gs-2{aspect-ratio:9/16}
+.gs-3{aspect-ratio:3/4;margin-top:clamp(1.5rem,4vw,4rem)}
+
+/* видео внутри галереи */
+.gvideo{position:relative;overflow:hidden;background:var(--ink-3)}
+.gvideo video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- 7. ФИНАЛЬНЫЙ CTA ---------- */
+.final{position:relative;overflow:hidden;background:var(--ink)}
+/* Тёплая масса на фоне. Центр смещается за курсором на считанные
+   проценты — это ощущается как отсвет от углей, а не как подсветка
+   под указателем. Границ у пятна нет, поэтому оно ничего не режет. */
+.final::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  /* центр ниже и радиус меньше: с учётом сдвига от курсора пятно
+     успевает сойти на нет до верхней границы секции */
+  background:radial-gradient(
+    64% 46% at calc(50% + var(--gx,0%)) calc(56% + var(--gy,0%)),
+    rgba(217,80,28,.17) 0%,
+    rgba(217,80,28,.07) 42%,
+    transparent 72%);
+  /* страховка от шва на стыке с блоком выше */
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 20%);
+          mask-image:linear-gradient(to bottom,transparent 0%,#000 20%);
+}
+.final::after{
+  content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:1px;height:clamp(3rem,7vw,6rem);background:linear-gradient(to bottom,var(--gold),transparent);opacity:.55;
+}
+/* пятно света: позиция приходит из JS через --mx/--my,
+   --glow слегка пульсирует, чтобы угли «дышали» */
+
+.final-inner{
+  position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto;
+  padding:var(--sec-y) var(--pad-x);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:clamp(1.75rem,3vw,2.5rem);
+}
+.final-inner .h-lg{max-width:16ch}
+.final-star{width:2.75rem;height:2.75rem}
+.final-info{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1.25rem,3vw,3rem);font-size:.8125rem;letter-spacing:.12em;color:var(--milk-70)}
+.final-info div{display:flex;flex-direction:column;gap:.4rem;align-items:center}
+.final-info b{font-size:.625rem;letter-spacing:.28em;text-transform:uppercase;color:var(--milk-45);font-weight:600}
+
+/* ---------- ФУТЕР ---------- */
+.foot{background:var(--ink);border-top:1px solid var(--milk-10);padding:clamp(3rem,6vw,5rem) var(--pad-x) 2rem}
+.foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,3rem);max-width:var(--maxw);margin-inline:auto}
+/* 3 + 3 + 3 + 3 = 12: раньше бренд занимал 4, и «Связь» не влезала в строку */
+.foot-brand{grid-column:1 / span 3}
+.foot-brand .logo{display:flex;align-items:center;gap:.7rem;font-size:2rem;margin-bottom:1rem}
+.foot-brand .logo .star{width:.8em;height:.8em;margin-right:-.05em}
+.foot-brand .logo img{height:3.4rem;width:auto;display:block}
+.foot-brand p{margin:0;font-size:.8125rem;color:var(--milk-45);max-width:32ch}
+.foot-col{grid-column:span 3}
+.foot-col h4{margin:0 0 1.25rem;font-size:.625rem;letter-spacing:.28em;text-transform:uppercase;color:var(--milk-45);font-weight:600}
+.foot-col p,.foot-col a{display:block;margin:0 0 .5rem;font-size:.9375rem;color:var(--milk-70);transition:color .35s var(--ease)}
+.foot-col a:hover{color:var(--gold-lt)}
+.foot-col small{display:block;font-size:.75rem;color:var(--milk-45);margin-top:.5rem}
+.foot-bar{
+  max-width:var(--maxw);margin:clamp(2.5rem,5vw,4rem) auto 0;padding-top:1.5rem;
+  border-top:1px solid var(--milk-10);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--milk-22);
+}
+
+/* ---------- SCROLL REVEAL ----------
+   Прячем только если JS жив (класс .js ставится инлайн-скриптом в <head>).
+   Без JS страница показывается целиком, а не пустой. */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.09s}.rv-d2{transition-delay:.18s}
+.rv-d3{transition-delay:.27s}.rv-d4{transition-delay:.36s}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .scroll-hint i::after{animation:none}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+
+/* низкие экраны (ноутбуки 1366×768 и подобные):
+   знак и отступы поджимаем, иначе первый экран перерастает вьюпорт */
+@media (max-height:820px) and (min-width:901px){
+  .hero-title img{height:clamp(6rem,25svh,14rem)}
+  .hero-inner{padding-top:clamp(5.5rem,11vh,7rem)}
+  .hero-sub{margin-top:clamp(1rem,2vw,1.5rem)}
+  .hero-actions{margin-top:clamp(1.25rem,2.5vw,1.75rem)}
+}
+@media (max-width:1200px){
+  .story-text{grid-column:1 / span 6}
+  .story-media{grid-column:7 / span 6}
+  .story-media .media{aspect-ratio:1/1}
+  .bbq-copy{grid-column:1 / span 7}
+  .bbq-side{grid-column:8 / span 5}
+  .tseh-copy{grid-column:1 / span 5}
+  .tseh-media{grid-column:6 / span 7}
+  .foot-brand{grid-column:1 / span 12}
+  .foot-col{grid-column:span 4}
+}
+
+@media (max-width:900px){
+  .nav-links,.nav-phone,.nav .btn{display:none}
+  .burger{display:flex}
+  .badge-star{display:none}
+
+  .story-grid,.tseh-grid,.mood-top,.bbq-inner{grid-template-columns:1fr}
+  .story-text,.story-media,.tseh-copy,.tseh-media,
+  .bbq-copy,.bbq-side,.mood-top .h-lg{grid-column:1 / -1}
+
+  /* ХОГО: медиа сверху, текст под ним; видео на всю ширину */
+  .hogo{grid-template-columns:1fr}
+  .hogo-media{
+    order:1;grid-template-columns:1fr 1fr;
+    padding:clamp(2.5rem,7vw,4rem) var(--pad-x) 0;
+  }
+  .hm-b{order:-1;grid-column:1 / -1;aspect-ratio:4/3}
+  .hm-a,.hm-c{margin-top:0}
+  .hogo-copy{order:2;padding:clamp(2.5rem,7vw,4rem) var(--pad-x) clamp(3.5rem,9vw,5rem)}
+  .hogo-inner{max-width:100%}
+
+  .story-media{margin-top:2.5rem}
+  .story-media .media:nth-of-type(2){width:42%;right:0;bottom:-8%;border-width:6px}
+  .tseh-media{margin-top:2.5rem}
+  .bbq{min-height:auto}
+  .bbq-inner{gap:3rem;padding-top:min(58svh,25rem)}
+  .bbq-bg img{object-position:60% center}
+
+  .k-left,.d-set{grid-column:1 / span 12}
+  .d-meat{grid-column:auto;aspect-ratio:4/3}
+  .d-set{aspect-ratio:4/3}
+  .kitchen-lede{padding-right:0;max-width:100%}
+  .d-meat{aspect-ratio:4/3}
+  .d-set{aspect-ratio:4/3}
+  .d-rolls,.d-pigodi{grid-column:span 6;margin-top:0}
+  .d-bibim{grid-column:span 12;aspect-ratio:4/3}
+
+  /* галерея: панорама выше, лента в две колонки */
+  .gal-band{aspect-ratio:16/9}
+  .gal-lede{margin-left:0;max-width:100%}
+  .gal-strip{grid-template-columns:1fr 1fr}
+  .gs-1{margin-top:0}
+  .gs-2{grid-row:span 2;aspect-ratio:3/4}
+  .gs-3{margin-top:0}
+
+  .foot-col{grid-column:span 6}
+}
+
+@media (max-width:600px){
+  .hero-strip{flex-direction:column;align-items:flex-start;gap:.85rem}
+  .scroll-hint{display:none}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+  .hero-title img{height:clamp(6rem,22svh,11rem);max-width:74vw}
+  .d-rolls,.d-pigodi{grid-column:span 12;aspect-ratio:4/3}
+  .gal-band{aspect-ratio:4/3}
+  .gal-strip{grid-template-columns:1fr;gap:clamp(1rem,3vw,1.5rem)}
+  .gs-2{grid-row:auto;aspect-ratio:3/4}
+  .gs-1,.gs-3{aspect-ratio:4/3}
+  .tseh-col--off{margin-top:0}
+  .foot-col{grid-column:span 12}
+  .final-info{gap:1.5rem}
+}
+
+/* ============================================================
+   МОБИЛЬНАЯ ВЕРСИЯ — отдельные решения, а не сжатый десктоп
+   ============================================================ */
+@media (max-width:900px){
+
+  /* ритм: на телефоне десктопные 11rem между секциями читаются
+     как пустые экраны, по которым надо долго крутить */
+  :root{--sec-y:clamp(3.5rem,9vw,5rem)}
+
+  /* --- КУХНЯ: карточки во всю ширину экрана, без боковых полей.
+         На телефоне поля крадут треть кадра, а еда — главное. --- */
+  .dishes{
+    margin-inline:calc(var(--pad-x) * -1);
+    gap:.5rem;
+  }
+  .dish-cap{padding:1.125rem var(--pad-x)}
+  .kitchen-lede{padding:0 var(--pad-x)}
+
+  /* --- АТМОСФЕРА: лента листается вбок, а не растёт вниз --- */
+  .gal-strip{
+    display:flex;
+    grid-template-columns:none;
+    gap:.75rem;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    margin-inline:calc(var(--pad-x) * -1);
+    padding:0 var(--pad-x) 1rem;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .gal-strip::-webkit-scrollbar{display:none}
+  .gal-strip > *{
+    flex:none;scroll-snap-align:start;
+    width:62vw;aspect-ratio:2/3;margin-top:0;
+  }
+  .gs-2{width:52vw;aspect-ratio:9/16}
+
+  /* --- мобильное меню: контакты как настоящие кнопки --- */
+  .mmenu-foot{gap:.9rem}
+  /* селектор через .mmenu — иначе правило `.mmenu a` со своим
+     крупным Cormorant перебивает по специфичности */
+  .mmenu .mm-call{
+    display:flex;align-items:center;justify-content:center;
+    min-height:52px;margin-top:.35rem;
+    border:1px solid var(--milk-22);
+    font-family:var(--font-ui);
+    font-size:.8125rem;line-height:1;letter-spacing:.14em;
+    text-transform:uppercase;font-weight:600;
+    color:var(--milk);
+    white-space:nowrap;
+  }
+
+  /* --- нижняя панель действий: бронь и звонок всегда под рукой --- */
+  .mbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:95;
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--milk-10);
+    border-top:1px solid var(--milk-10);
+    transform:translateY(110%);
+    transition:transform .45s var(--ease);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .mbar.is-on{transform:none}
+  .is-open .mbar{transform:translateY(110%)}   /* не мешает открытому меню */
+  .mbar a{
+    display:flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:56px;                            /* палец, а не курсор */
+    background:rgba(11,10,9,.94);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  }
+  .mbar a.is-primary{background:var(--milk);color:var(--ink)}
+  .mbar .star{width:.85em;height:.85em}
+
+  /* футер не должен уезжать под панель */
+  .foot{padding-bottom:calc(2rem + 60px)}
+}
+
+@media (min-width:901px){ .mbar{display:none} }
+</style>
+</head>
+<body>
+
+<!-- ЗВЕЗДА
+     #i-star  — фирменный знак без фона (img/star-mark.png), для тёмных секций
+     #i-star-v — векторный контур, обведённый по оригиналу; нужен там,
+                 где знак ложится на светлый фон и должен быть тёмным -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <image href="img/star-mark.png" x="0" y="0" width="24" height="24"/>
+  </symbol>
+  <symbol id="i-star-v" viewBox="0 0 24 24">
+    <path d="M24 12 L22.821 12.094 L22.678 12.28 L18.34 12.666 L16.874 12.947 L15.411 13.413 L14.812 13.723 L14.203 14.203 L13.553 15.115 L13.168 16.072 L12.952 16.9 L12.484 19.913 L12.279 22.652 L12.189 22.834 L12.094 22.795 L12 24 L11.906 22.821 L11.72 22.678 L11.334 18.34 L11.053 16.874 L10.587 15.411 L10.277 14.812 L9.797 14.203 L8.885 13.553 L7.928 13.168 L7.1 12.952 L4.087 12.484 L1.348 12.279 L1.166 12.189 L1.205 12.094 L0 12 L1.179 11.906 L1.322 11.72 L5.66 11.334 L7.126 11.053 L8.589 10.587 L9.188 10.277 L9.797 9.797 L10.447 8.885 L10.832 7.928 L11.048 7.1 L11.516 4.087 L11.721 1.348 L11.811 1.166 L11.906 1.205 L12 0 L12.094 1.179 L12.28 1.322 L12.666 5.66 L12.947 7.126 L13.413 8.589 L13.723 9.188 L14.203 9.797 L15.115 10.447 L16.072 10.832 L16.9 11.048 L19.913 11.516 L22.652 11.721 L22.834 11.811 L22.795 11.906Z"/>
+  </symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24">
+    <rect x="2.5" y="4.5" width="19" height="15"/><circle cx="12" cy="12" r="3.5"/><path d="M8 4.5l1.6-2h4.8l1.6 2"/>
+  </symbol>
+</svg>
+
+<!-- ════════════ НАВИГАЦИЯ ════════════ -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="ПЁЛЬ — на главную">
+    <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+    <img src="img/logo.png" alt="ПЁЛЬ" class="nav-logo">
+  </a>
+
+  <nav class="nav-links" aria-label="Основная навигация">
+    <a href="#story">О нас</a>
+    <a href="#bbq">BBQ</a>
+    <a href="#hogo">ХОГО</a>
+    <a href="#kitchen">Кухня</a>
+    <a href="#tseh">ПЁЛЬ ЦЕХ</a>
+    <a href="#mood">Атмосфера</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+
+  <div class="nav-cta">
+    <a class="nav-phone" href="tel:+79933010050">+7 (993) 301-00-50</a>
+    <a class="btn" href="#contacts">Забронировать</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mmenu"><i></i></button>
+  </div>
+</header>
+
+<nav class="mmenu" id="mmenu" aria-label="Мобильная навигация">
+  <a href="#story"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>О нас</a>
+  <a href="#bbq"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>BBQ</a>
+  <a href="#hogo"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>ХОГО</a>
+  <a href="#kitchen"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Кухня</a>
+  <a href="#tseh"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>ПЁЛЬ ЦЕХ</a>
+  <a href="#mood"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Атмосфера</a>
+  <a href="#contacts"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Контакты</a>
+  <div class="mmenu-foot">
+    <span>ул. Хворостянского, 2Б · Новороссийск</span>
+    <span>Пн — Чт 11:00–22:00 · Пт — Вс 11:00–23:00</span>
+    <a class="mm-call" href="tel:+79933010050">+7 (993) 301-00-50</a>
+  </div>
+</nav>
+
+<!-- нижняя панель: на телефоне бронь и звонок всегда в зоне большого пальца -->
+<div class="mbar" id="mbar">
+  <a href="tel:+79933010050">Позвонить</a>
+  <a class="is-primary" href="#contacts">
+    <svg class="star star--v star--ink" aria-hidden="true"><use href="#i-star-v"/></svg>
+    Забронировать
+  </a>
+</div>
+
+<main id="top">
+
+<!-- ════════════ 1. HERO ════════════ -->
+<section class="hero">
+  <!-- Фотография нарезана на четыре слоя по глубине сцены.
+       За всеми лежит целый кадр (l1), поэтому просветов не возникает.
+       Дальние слои сдвигаются вниз сильнее — так они отстают от скролла
+       и кажутся дальше. Скорости задаются в data-plx. -->
+  <div class="hero-bg" id="heroBg">
+    <img class="plx" data-plx=".16" src="img/hero-l1.webp"
+         alt="Стол с BBQ-грилем и корейскими закусками в ресторане ПЁЛЬ"
+         fetchpriority="high" decoding="async">
+    <img class="plx" data-plx=".11" src="img/hero-l2.webp" alt="" aria-hidden="true" decoding="async">
+    <img class="plx" data-plx=".06" src="img/hero-l3.webp" alt="" aria-hidden="true" decoding="async">
+    <img class="plx" data-plx=".02" src="img/hero-l4.webp" alt="" aria-hidden="true" decoding="async">
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-mark rv in">
+      <h1 class="hero-title">
+        <img src="img/logo-full.png" alt="ПЁЛЬ — вкус традиций">
+      </h1>
+    </div>
+
+    <p class="hero-sub rv rv-d2 in">
+      Корейская кухня и&nbsp;BBQ
+      <span>в&nbsp;Новороссийске</span>
+    </p>
+
+    <div class="hero-actions rv rv-d3 in">
+      <a class="btn btn--solid" href="#kitchen">Меню</a>
+      <a class="btn" href="#contacts">Забронировать столик</a>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <ul>
+      <li>Ресторан <svg class="star" aria-hidden="true"><use href="#i-star"/></svg></li>
+      <li>BBQ <svg class="star" aria-hidden="true"><use href="#i-star"/></svg></li>
+      <li>ХОГО <svg class="star" aria-hidden="true"><use href="#i-star"/></svg></li>
+      <li>ПЁЛЬ ЦЕХ</li>
+    </ul>
+    <span class="scroll-hint">Листайте <i></i></span>
+  </div>
+</section>
+
+<!-- ════════════ 2. ИСТОРИЯ НАЗВАНИЯ ════════════ -->
+<section class="sec story" id="story">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+      <p class="eyebrow">별 · Звезда</p>
+      <span class="rule"></span>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-text">
+        <h2 class="h-lg rv">Вкус,<br>к&nbsp;которому хочется возвращаться</h2>
+        <p class="lede rv rv-d1">
+          ПЁЛЬ означает «звезда». Для нас это символ качества, традиций
+          и&nbsp;вкуса, к&nbsp;которому хочется возвращаться.
+        </p>
+        <blockquote class="story-quote rv rv-d2">
+          Огонь в&nbsp;центре стола&nbsp;— самый честный повар.
+          Всё остальное мы&nbsp;берём на&nbsp;себя.
+        </blockquote>
+      </div>
+
+      <div class="story-media rv rv-d1">
+        <span class="badge-star" aria-hidden="true">
+          <svg class="star"><use href="#i-star"/></svg>
+          Новороссийск
+        </span>
+        <div class="media">
+          <img src="img/set.jpg" alt="Сет для корейского BBQ: мясо, рис, панчан и зелень" loading="lazy" decoding="async">
+        </div>
+        <div class="media">
+          <img src="img/pigodi.png" alt="Пигоди в бамбуковой пароварке" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 3. BBQ ════════════ -->
+<section class="bbq" id="bbq">
+  <div class="bbq-bg">
+    <img src="img/bbq.png" data-par=".26" alt="Мясо на гриле в центре стола и корейские закуски" loading="lazy" decoding="async">
+  </div>
+
+  <div class="bbq-inner">
+    <div class="bbq-copy" data-par-up="56">
+      <p class="eyebrow rv">Главное блюдо вечера</p>
+      <h2 class="h-lg rv rv-d1">BBQ прямо<br>за вашим столом</h2>
+      <p class="lede rv rv-d2">
+        Вы выбираете то, что хотите попробовать, а&nbsp;затем готовите
+        сами&nbsp;— прямо на&nbsp;гриле в&nbsp;центре стола.
+      </p>
+      <p class="rv rv-d3" style="margin-top:2rem">
+        <a class="btn btn--ember" href="#kitchen">Посмотреть BBQ</a>
+      </p>
+    </div>
+
+    <div class="bbq-side rv rv-d2" data-par-up="92">
+      <ol class="bbq-steps">
+        <li><b>01</b><span>Выбираете мясо и&nbsp;маринады</span></li>
+        <li><b>02</b><span>Гриль разогревают прямо за&nbsp;вашим столом</span></li>
+        <li><b>03</b><span>Готовите сами&nbsp;— мы&nbsp;рядом, если нужна помощь</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 4. ХОГО ════════════ -->
+<section class="hogo" id="hogo">
+  <div class="hogo-copy">
+    <div class="hogo-inner">
+      <p class="eyebrow rv">Новое в ПЁЛЬ</p>
+      <h2 class="h-lg rv rv-d1">ХОГО</h2>
+      <p class="hogo-sub rv rv-d1">Тот самый самовар, вокруг которого собираются</p>
+
+      <p class="lede rv rv-d2">
+        Кипящий ароматный бульон, тонко нарезанное мясо, морепродукты,
+        овощи, грибы и&nbsp;соусы&nbsp;— каждый собирает свой идеальный
+        вкус прямо за&nbsp;столом.
+      </p>
+
+      <ul class="hogo-rail rv rv-d3">
+        <li>Мясо</li>
+        <li><svg class="star" aria-hidden="true"><use href="#i-star"/></svg></li>
+        <li>Морепродукты</li>
+        <li><svg class="star" aria-hidden="true"><use href="#i-star"/></svg></li>
+        <li>Овощи</li>
+        <li><svg class="star" aria-hidden="true"><use href="#i-star"/></svg></li>
+        <li>Грибы</li>
+        <li><svg class="star" aria-hidden="true"><use href="#i-star"/></svg></li>
+        <li>Соусы</li>
+      </ul>
+
+      <p class="hogo-note rv rv-d3">
+        Не&nbsp;просто ужин, а&nbsp;целый гастро-ритуал&nbsp;— для компании,
+        свидания или спокойного семейного вечера.
+      </p>
+
+      <div class="rv rv-d4" style="margin-top:clamp(1.75rem,3vw,2.5rem)">
+        <a class="btn btn--ember" href="#contacts">Забронировать стол с ХОГО</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- триптих: два кадра и видео, все в родных 9:16, на разной высоте -->
+  <div class="hogo-media">
+    <div class="hm hm-a rv">
+      <img src="img/hogo1.png" alt="Самовар ХОГО с грибами и бульоном" loading="lazy" decoding="async">
+    </div>
+
+    <div class="hm hm-b rv rv-d1">
+      <video muted loop playsinline preload="metadata"
+             poster="img/hogo-poster.jpg" aria-label="ХОГО — самовар за столом">
+        <source src="video/hogo.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="hm hm-c rv rv-d2">
+      <img src="img/hogo2.png" alt="Стол с ХОГО: мясо, зелень, тофу, соусы и рис" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 5. КОРЕЙСКАЯ КУХНЯ ════════════ -->
+<section class="sec kitchen" id="kitchen">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+      <p class="eyebrow">Меню</p>
+      <span class="rule"></span>
+    </div>
+
+    <div class="kitchen-top">
+      <h2 class="h-lg rv">Корейская кухня</h2>
+    </div>
+
+    <div class="dishes">
+      <div class="k-left">
+        <a class="dish d-meat rv" href="#kitchen">
+          <div class="media"><img src="img/meat.png" alt="Свинина для BBQ с рисом, кимчи и закусками" loading="lazy" decoding="async"></div>
+          <div class="dish-cap">
+            <div><h3>Мясо</h3><p>Для гриля</p></div>
+            <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+          </div>
+        </a>
+
+        <p class="lede kitchen-lede rv rv-d2">
+          Традиционные рецепты, собственные маринады и&nbsp;закуски,
+          которые готовятся каждый день.
+        </p>
+      </div>
+
+      <a class="dish d-set rv rv-d1" href="#kitchen">
+        <div class="media"><img src="img/set.jpg" alt="Полный сет для корейского BBQ" loading="lazy" decoding="async"></div>
+        <div class="dish-cap">
+          <div><h3>Сеты</h3><p>BBQ на компанию</p></div>
+          <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+      </a>
+
+      <a class="dish d-rolls rv" href="#kitchen">
+        <div class="media"><img src="img/rolls.png" alt="Роллы на сланцевой доске" loading="lazy" decoding="async"></div>
+        <div class="dish-cap">
+          <div><h3>Роллы</h3><p>Сеты</p></div>
+          <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+      </a>
+
+      <a class="dish d-pigodi rv rv-d1" href="#kitchen">
+        <div class="media"><img src="img/pigodi.png" alt="Пигоди с морковчой и соусом" loading="lazy" decoding="async"></div>
+        <div class="dish-cap">
+          <div><h3>Пигоди</h3><p>Фирменное</p></div>
+          <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+      </a>
+
+      <a class="dish d-bibim rv rv-d2" href="#kitchen">
+        <div class="media"><img src="img/bibimbap.jpg" alt="Бибимбап в трёх подачах" loading="lazy" decoding="async"></div>
+        <div class="dish-cap">
+          <div><h3>Горячее</h3><p>Бибимбап и&nbsp;лапша</p></div>
+          <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+      </a>
+    </div>
+
+    <div class="kitchen-foot rv">
+      <a class="btn btn--solid" href="#kitchen">Смотреть меню</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 5. ПЁЛЬ ЦЕХ ════════════ -->
+<section class="sec tseh" id="tseh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <svg class="star star--v star--ink" aria-hidden="true"><use href="#i-star-v"/></svg>
+      <p class="eyebrow">Собственное производство</p>
+      <span class="rule"></span>
+    </div>
+
+    <div class="tseh-grid">
+      <div class="tseh-copy">
+        <h2 class="h-lg rv">ПЁЛЬ ЦЕХ</h2>
+        <p class="lede rv rv-d1">Любимые блюда ПЁЛЬ&nbsp;— теперь можно взять с&nbsp;собой.</p>
+
+        <div class="tseh-meta rv rv-d2">
+          <div><span>Доставка</span><span>По Новороссийску</span></div>
+          <div><span>Адрес</span><span>Южная улица, 10А</span></div>
+          <div><span>Телефон</span><span>+7 (993) 301-00-50</span></div>
+        </div>
+
+        <div class="rv rv-d3">
+          <a class="btn btn--dark" href="tel:+79933010050">Заказать</a>
+        </div>
+      </div>
+
+      <div class="tseh-media">
+        <div class="tseh-col">
+          <div class="media tm-a rv rv-d1">
+            <img src="img/tseh.jpg" alt="Роллы ПЁЛЬ ЦЕХ в фирменной упаковке навынос" loading="lazy" decoding="async">
+          </div>
+          <div class="media tm-c rv rv-d2">
+            <img src="img/tseh-pack2.jpg" alt="Продукция ПЁЛЬ ЦЕХ: роллы, закуски и соусы в фирменной упаковке" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="tseh-col tseh-col--off">
+          <div class="tvideo tm-b rv rv-d1" id="tsehVideo">
+            <video muted loop playsinline preload="metadata"
+                   poster="img/tseh-poster.jpg" aria-label="Видео ПЁЛЬ ЦЕХ">
+              <source src="video/tseh.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="media tm-d rv rv-d2">
+            <img src="img/tseh-pack1.jpg" alt="Курица в соусе и роллы ПЁЛЬ ЦЕХ навынос" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 6. АТМОСФЕРА — ВЕРТИКАЛЬНЫЕ ВИДЕО ════════════ -->
+<section class="sec mood" id="mood">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+      <p class="eyebrow">Атмосфера</p>
+      <span class="rule"></span>
+    </div>
+
+    <div class="mood-top">
+      <h2 class="h-lg rv">Вечер в&nbsp;ПЁЛЬ</h2>
+    </div>
+
+    <!-- панорама во всю ширину секции, без полей -->
+    <div class="media gal-band rv">
+      <img src="img/hall.jpg" data-par=".09" alt="Зал ресторана ПЁЛЬ вечером: столы, зелень, тёплый свет" loading="lazy" decoding="async">
+    </div>
+
+    <p class="lede gal-lede rv rv-d1">
+      Дым над грилем, разговоры, которые не&nbsp;хочется заканчивать,
+      и&nbsp;стол, за&nbsp;которым все становятся ближе. Мы&nbsp;собираем
+      людей вокруг огня&nbsp;— остальное происходит само.
+    </p>
+
+    <!-- строка из трёх разновысоких кадров, каждый на своей высоте -->
+    <div class="gal-strip">
+      <div class="media gs-1 rv">
+        <img src="img/interior.png" alt="Деталь интерьера: гирлянда ламп и зелень над столом" loading="lazy" decoding="async">
+      </div>
+
+      <div class="gvideo gs-2 rv rv-d1">
+        <video muted loop playsinline preload="metadata"
+               poster="img/mood-poster.jpg" aria-label="Вечер в ПЁЛЬ">
+          <source src="video/mood.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="media gs-3 rv rv-d2">
+        <img src="img/grill.png" alt="Стол с грилем у окна на закате" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ 7. ФИНАЛЬНЫЙ CTA ════════════ -->
+<section class="final" id="contacts">
+  <div class="final-inner">
+    <svg class="star final-star rv" aria-hidden="true"><use href="#i-star"/></svg>
+    <h2 class="h-lg rv rv-d1">Ваша следующая звезда&nbsp;— ПЁЛЬ</h2>
+
+    <div class="final-info rv rv-d2">
+      <div><b>Ресторан</b><span>ул. Хворостянского, 2Б</span></div>
+      <div><b>Город</b><span>Новороссийск</span></div>
+      <div><b>Пн — Чт</b><span>11:00 – 22:00</span></div>
+      <div><b>Пт — Вс</b><span>11:00 – 23:00</span></div>
+    </div>
+
+    <div class="rv rv-d3">
+      <a class="btn btn--solid" href="tel:+79933010050">Забронировать столик</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════ ФУТЕР ════════════ -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo">
+        <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+        <img src="img/logo.png" alt="ПЁЛЬ">
+      </div>
+      <p><span class="kr">별</span> — звезда. Символ качества, традиций и вкуса, к которому хочется возвращаться.</p>
+    </div>
+
+    <div class="foot-col">
+      <h4>ПЁЛЬ Ресторан</h4>
+      <p>ул. Хворостянского, 2Б</p>
+      <p>Новороссийск</p>
+      <small>Пн — Чт&nbsp; 11:00–22:00<br>Пт — Вс&nbsp; 11:00–23:00</small>
+    </div>
+
+    <div class="foot-col">
+      <h4>ПЁЛЬ ЦЕХ</h4>
+      <p>ул. Южная, 10А</p>
+      <p>Новороссийск</p>
+      <small>Доставка и навынос</small>
+    </div>
+
+    <div class="foot-col">
+      <h4>Связь</h4>
+      <a href="tel:+79933010050">+7 (993) 301-00-50</a>
+      <a href="#contacts">Забронировать столик</a>
+      <a href="#tseh">Заказать доставку</a>
+    </div>
+  </div>
+
+  <div class="foot-bar">
+    <span>© ПЁЛЬ · Новороссийск</span>
+    <span>Дизайн-концепт</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* — фиксированная навигация — */
+  var nav = document.getElementById('nav');
+  var mbar = document.getElementById('mbar');
+
+  var onScroll = function(){
+    nav.classList.toggle('is-stuck', window.scrollY > 40);
+    /* панель выезжает, когда первый экран уже пройден: в hero свои
+       кнопки, дублировать их снизу незачем */
+    if (mbar) mbar.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.7);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* — мобильное меню — */
+  var burger = document.getElementById('burger');
+  var mmenu  = document.getElementById('mmenu');
+  var close = function(){
+    document.body.classList.remove('is-open');
+    burger.setAttribute('aria-expanded','false');
+    document.documentElement.style.overflow = '';
+  };
+  burger.addEventListener('click', function(){
+    var open = !document.body.classList.contains('is-open');
+    document.body.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  });
+  mmenu.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && document.body.classList.contains('is-open')) { close(); burger.focus(); }
+  });
+
+  /* ============================================================
+     ПЛАВНАЯ ПРОКРУТКА + ПАРАЛЛАКС В HERO
+
+     Колесо мыши на Windows прокручивает страницу ступенями по ~100px,
+     и слои повторяют эти ступени. Поэтому колесо задаёт ЦЕЛЬ, а реальная
+     позиция подтягивается к ней по кадрам. Прокрутка остаётся нативной
+     (window.scrollTo), так что fixed-шапка, якоря и клавиатура работают
+     как обычно — в отличие от способа со сдвигом всей страницы.
+     ============================================================ */
+  var hero      = document.querySelector('.hero');
+  var plx       = [].slice.call(document.querySelectorAll('.hero-bg .plx'));
+  var heroInner = document.querySelector('.hero-inner');
+
+  var EASE = 0.11;          // чем меньше, тем длиннее «выбег»
+  var heroH = hero ? hero.offsetHeight : 1;
+
+  var target  = window.scrollY;   // куда едем
+  var current = window.scrollY;   // где фактически находимся
+  var lastSet = window.scrollY;   // последняя позиция, выставленная нами
+  var running = false;
+
+  /* плавность включаем только для мыши: на тач-устройствах
+     инерция своя, вмешиваться нельзя */
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var smooth = fine && !reduced;
+
+  function maxScroll(){
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  /* Параллакс внутри страницы.
+     data-par на фото — доля высоты рамки, на которую кадр отстаёт.
+     data-par-up на блоке — сдвиг в пикселях навстречу, «поверх» фона. */
+  var parImgs = [].slice.call(document.querySelectorAll('[data-par]'));
+  var parUps  = [].slice.call(document.querySelectorAll('[data-par-up]'));
+
+  /* 0 — верх рамки у нижнего края экрана, 1 — низ у верхнего */
+  function sectionProgress(el){
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var q = (vh - r.top) / (vh + r.height);
+    return q < 0 ? 0 : (q > 1 ? 1 : q);
+  }
+
+  function paint(){
+    if (reduced) return;
+
+    /* --- hero --- */
+    if (plx.length) {
+      var p = current / heroH;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      for (var i = 0; i < plx.length; i++) {
+        var k = parseFloat(plx[i].dataset.plx);
+        plx[i].style.transform = 'translate3d(0,' + (p * heroH * k).toFixed(2) + 'px,0)';
+      }
+      if (heroInner) heroInner.style.opacity = (1 - p * 0.85).toFixed(3);
+    }
+
+    /* --- фоны, отстающие от прокрутки --- */
+    for (var n = 0; n < parImgs.length; n++) {
+      var img = parImgs[n];
+      var frame = img.parentElement;
+      var q = sectionProgress(frame) - 0.5;        /* -0.5 … +0.5 */
+      img.style.transform = 'translate3d(0,' +
+        (q * frame.offsetHeight * parseFloat(img.dataset.par)).toFixed(2) + 'px,0)';
+    }
+
+    /* --- блоки, идущие поверх фона --- */
+    for (var m = 0; m < parUps.length; m++) {
+      var el = parUps[m];
+      var host = el.closest('section');
+      var qq = sectionProgress(host) - 0.5;
+      el.style.transform = 'translate3d(0,' +
+        (-qq * parseFloat(el.dataset.parUp)).toFixed(2) + 'px,0)';
+    }
+  }
+
+  function frame(){
+    var diff = target - current;
+
+    if (Math.abs(diff) < 0.4) {
+      current = target;
+      running = false;
+    } else {
+      current += diff * EASE;
+    }
+
+    if (smooth) {
+      window.scrollTo(0, current);
+      lastSet = window.scrollY;
+    }
+    paint();
+
+    if (running) window.requestAnimationFrame(frame);
+  }
+
+  function start(){
+    if (!running) { running = true; window.requestAnimationFrame(frame); }
+  }
+
+  if (smooth) {
+    /* нативная CSS-плавность подралась бы с покадровым scrollTo:
+       каждый кадр запускал бы собственную анимацию */
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    /* якоря ведём сами — доедут с той же инерцией */
+    document.addEventListener('click', function(e){
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute('href');
+      if (id === '#' || id.length < 2) return;
+      var el = document.getElementById(id.slice(1));
+      if (!el) return;
+      e.preventDefault();
+      var navH = document.getElementById('nav').offsetHeight;
+      var y = el.getBoundingClientRect().top + window.scrollY;
+      if (el.id !== 'top') y -= navH;
+      target = Math.min(Math.max(y, 0), maxScroll());
+      start();
+    });
+
+    window.addEventListener('wheel', function(e){
+      if (e.ctrlKey) return;                       /* не мешаем зуму */
+      e.preventDefault();
+      var d = e.deltaY;
+      if (e.deltaMode === 1) d *= 16;              /* строки -> пиксели */
+      else if (e.deltaMode === 2) d *= window.innerHeight;
+      target = Math.min(Math.max(target + d, 0), maxScroll());
+      start();
+    }, {passive:false});
+  }
+
+  /* если прокрутили не колесом — тянем за скроллбар, клавиатурой,
+     кликом по якорю — синхронизируем цель, иначе страницу дёрнет назад */
+  window.addEventListener('scroll', function(){
+    if (!smooth || Math.abs(window.scrollY - lastSet) > 2) {
+      target = current = window.scrollY;
+      paint();
+    }
+  }, {passive:true});
+
+  window.addEventListener('resize', function(){
+    if (hero) heroH = hero.offsetHeight;
+    target = current = window.scrollY;
+    paint();
+  });
+
+  paint();
+
+  /* ============================================================
+     ФОНОВЫЙ ГРАДИЕНТ В ФИНАЛЬНОМ БЛОКЕ
+     Центр тёплого пятна уводится за курсором на несколько процентов
+     ширины — движение фона, а не подсветка под указателем.
+     ============================================================ */
+  (function(){
+    var sec = document.getElementById('contacts');
+    if (!sec || reduced) return;
+
+    var AX = 11, AY = 8;                 /* размах смещения, % */
+    var tx = 0, ty = 0, cx = 0, cy = 0;  /* цель и сглаженное значение */
+    var busy = false;
+
+    function step(){
+      var dx = tx - cx, dy = ty - cy;
+      if (Math.abs(dx) < 0.02 && Math.abs(dy) < 0.02) {
+        cx = tx; cy = ty; busy = false;
+      } else {
+        cx += dx * 0.05;                 /* длинный шлейф: масса инертна */
+        cy += dy * 0.05;
+      }
+      sec.style.setProperty('--gx', cx.toFixed(2) + '%');
+      sec.style.setProperty('--gy', cy.toFixed(2) + '%');
+      if (busy) window.requestAnimationFrame(step);
+    }
+
+    function nudge(){
+      if (!busy) { busy = true; window.requestAnimationFrame(step); }
+    }
+
+    sec.addEventListener('pointermove', function(e){
+      var r = sec.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width  - 0.5) * 2 * AX;
+      ty = ((e.clientY - r.top)  / r.height - 0.5) * 2 * AY;
+      nudge();
+    });
+
+    sec.addEventListener('pointerleave', function(){
+      tx = 0; ty = 0;                    /* возвращается в центр */
+      nudge();
+    });
+  })();
+
+  /* ---------- ВИДЕО ---------- */
+  var players = [].slice.call(document.querySelectorAll('video'));
+
+  /* воспроизведение только когда ролик на экране */
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var v = en.target;
+        if (en.isIntersecting && !reduced) {
+          var p = v.play(); if (p) p.catch(function(){});
+        } else {
+          v.pause();
+        }
+      });
+    }, {threshold:0.4});
+    players.forEach(function(v){ vio.observe(v); });
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  var items = document.querySelectorAll('.rv');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

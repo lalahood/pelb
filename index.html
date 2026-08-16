@@ -558,30 +558,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- ФУТЕР ---------- */
 .foot{background:var(--ink);border-top:1px solid var(--milk-10);padding:clamp(3rem,6vw,5rem) var(--pad-x) 2rem}
-/* Минимальный подвал: знак, два адреса, телефон. Часы, описание бренда
-   и ссылки-действия убраны — всё это уже сказано выше по странице. */
-.foot-grid{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:clamp(1.5rem,3vw,3rem);flex-wrap:wrap;
-  max-width:var(--maxw);margin-inline:auto;
-}
-.foot-logo{display:flex;align-items:center;gap:.7rem;font-size:2rem}
-.foot-logo .star{width:.8em;height:.8em;margin-right:-.05em}
-.foot-logo img{height:3rem;width:auto;display:block;transition:opacity .35s var(--ease)}
-.foot-logo:hover img{opacity:.75}
-
-.foot-lines{display:flex;gap:clamp(1.5rem,3vw,3rem);flex-wrap:wrap}
-.foot-lines p{margin:0;font-size:.9375rem;color:var(--milk-70)}
-.foot-lines span{
-  display:block;margin-bottom:.3rem;
-  font-size:.625rem;letter-spacing:.26em;text-transform:uppercase;
-  color:var(--milk-45);font-weight:600;
-}
-.foot-tel{
-  font-size:1.0625rem;letter-spacing:.02em;color:var(--milk);
-  transition:color .35s var(--ease);white-space:nowrap;
-}
-.foot-tel:hover{color:var(--gold-lt)}
+/* Десктоп: полный подвал в четыре колонки, 3 + 3 + 3 + 3 = 12 */
+.foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,3rem);max-width:var(--maxw);margin-inline:auto}
+.foot-brand{grid-column:1 / span 3}
+.foot-brand .logo{display:flex;align-items:center;gap:.7rem;font-size:2rem;margin-bottom:1rem}
+.foot-brand .logo .star{width:.8em;height:.8em;margin-right:-.05em}
+.foot-brand .logo img{height:3rem;width:auto;display:block;transition:opacity .35s var(--ease)}
+.foot-brand .logo:hover img{opacity:.75}
+.foot-brand p{margin:0;font-size:.8125rem;color:var(--milk-45);max-width:32ch}
+.foot-col{grid-column:span 3}
+.foot-col h4{margin:0 0 1.25rem;font-size:.625rem;letter-spacing:.28em;text-transform:uppercase;color:var(--milk-45);font-weight:600}
+.foot-col p,.foot-col a{display:block;margin:0 0 .5rem;font-size:.9375rem;color:var(--milk-70);transition:color .35s var(--ease)}
+.foot-col a:hover{color:var(--gold-lt)}
+.foot-col small{display:block;font-size:.75rem;color:var(--milk-45);margin-top:.5rem}
 
 .foot-bar{
   max-width:var(--maxw);margin:clamp(1.75rem,3.5vw,2.75rem) auto 0;padding-top:1.25rem;
@@ -670,10 +659,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .gs-2{grid-row:span 2;aspect-ratio:3/4}
   .gs-3{margin-top:0}
 
-  /* подвал в столбик; телефон вынесен по центру — он единственное
-     действие здесь, и по центру читается как отдельный блок */
-  .foot-grid{flex-direction:column;align-items:flex-start;gap:1.5rem}
-  .foot-tel{align-self:center;margin-top:.25rem}
+  /* Подвал на телефоне: знак, два адреса в ряд, телефон по центру.
+     Описание бренда, город, часы и ссылки-действия скрыты — всё это
+     уже сказано выше по странице, а в столбик подвал вырастал вдвое. */
+  .foot-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .foot-brand{grid-column:1 / -1}
+  .foot-brand .logo{margin-bottom:0}
+  .foot-col{grid-column:auto}
+  .foot-contact{grid-column:1 / -1;justify-self:center;text-align:center}
+
+  .f-about,.f-city,.f-act,.foot-col small,.foot-contact h4{display:none}
+
+  .foot-col h4{margin-bottom:.45rem}
+  .foot-col p{margin-bottom:0}
+  .f-tel{font-size:1.0625rem;color:var(--milk);white-space:nowrap}
 }
 
 @media (max-width:600px){
@@ -1158,18 +1157,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <!-- ════════════ ФУТЕР ════════════ -->
 <footer class="foot">
+  <!-- Разметка одна. На телефоне лишнее скрывается стилями,
+       чтобы не держать две копии подвала. -->
   <div class="foot-grid">
-    <a class="foot-logo" href="#top" aria-label="ПЁЛЬ — наверх">
-      <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
-      <img src="img/logo.png" alt="ПЁЛЬ">
-    </a>
-
-    <div class="foot-lines">
-      <p><span>Ресторан</span> ул. Хворостянского, 2Б</p>
-      <p><span>ПЁЛЬ ЦЕХ</span> ул. Южная, 10А</p>
+    <div class="foot-brand">
+      <a class="logo" href="#top" aria-label="ПЁЛЬ — наверх">
+        <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+        <img src="img/logo.png" alt="ПЁЛЬ">
+      </a>
+      <p class="f-about"><span class="kr">별</span> — звезда. Символ качества, традиций и вкуса, к которому хочется возвращаться.</p>
     </div>
 
-    <a class="foot-tel" href="tel:+79933010050">+7 (993) 301-00-50</a>
+    <div class="foot-col">
+      <h4>ПЁЛЬ Ресторан</h4>
+      <p>ул. Хворостянского, 2Б</p>
+      <p class="f-city">Новороссийск</p>
+      <small>Пн — Чт&nbsp; 11:00–22:00<br>Пт — Вс&nbsp; 11:00–23:00</small>
+    </div>
+
+    <div class="foot-col">
+      <h4>ПЁЛЬ ЦЕХ</h4>
+      <p>ул. Южная, 10А</p>
+      <p class="f-city">Новороссийск</p>
+      <small>Доставка и навынос</small>
+    </div>
+
+    <div class="foot-col foot-contact">
+      <h4>Связь</h4>
+      <a class="f-tel" href="tel:+79933010050">+7 (993) 301-00-50</a>
+      <a class="f-act" href="#contacts">Забронировать столик</a>
+      <a class="f-act" href="#tseh">Заказать доставку</a>
+    </div>
   </div>
 
   <div class="foot-bar">
